@@ -1,0 +1,7 @@
+package com.herocycles.exception;
+
+public class BusinessValidationException extends RuntimeException {
+    public BusinessValidationException(String message) {
+        super(message);
+    }
+}

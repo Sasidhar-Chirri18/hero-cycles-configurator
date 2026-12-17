@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Hero Cycles Pricing &amp; Configurator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen bg-slate-900 flex items-center justify-center p-4">
+<div class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+    <!-- Left Brand Panel -->
+    <div class="bg-slate-950 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-[#d71920]/20 blur-2xl"></div>
+        <div>
+            <div class="inline-flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-[#d71920] flex items-center justify-center font-extrabold text-lg tracking-tight">
+                    HC
+                </div>
+                <div>
+                    <div class="text-base font-bold tracking-wider">HERO CYCLES</div>
+                    <div class="text-xs text-slate-400">Enterprise Systems</div>
+                </div>
+            </div>
+
+            <h1 class="mt-8 text-2xl sm:text-3xl font-bold leading-tight">
+                Bicycle Configuration &amp; Pricing Management
+            </h1>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                Centralized component pricing governance, immutable price audit history, and real-time backend-verified bicycle quoting.
+            </p>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-800 space-y-2 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Role-based access for Admins &amp; Salespersons</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Point-in-time price snapshots on every build</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Login Form -->
+    <div class="p-8 sm:p-10 flex flex-col justify-center">
+        <h2 class="text-2xl font-bold text-slate-900">Sign in to your account</h2>
+        <p class="mt-1 text-sm text-slate-500">Enter your Hero Cycles credentials to continue.</p>
+
+        <div id="login-alert" class="hidden mt-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700"></div>
+
+        <form id="login-form" class="mt-6 space-y-4" novalidate>
+            <div>
+                <label for="username" class="block text-sm font-medium text-slate-700">Username</label>
+                <input id="username" name="username" type="text" autocomplete="username" required
+                    placeholder="e.g. admin or sales1"
+                    class="mt-1 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920] focus:border-transparent">
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-medium text-slate-700">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required
+                    placeholder="Enter your password"
+                    class="mt-1 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920] focus:border-transparent">
+            </div>
+
+            <button id="login-submit-btn" type="submit"
+                class="w-full py-2.5 px-4 rounded-lg bg-[#d71920] hover:bg-[#b31218] text-white font-semibold text-sm transition-colors shadow-sm">
+                Sign In
+            </button>
+        </form>
+
+        <p class="mt-4 text-center text-xs text-slate-500">
+            New salesperson?
+            <a href="register.html" class="font-semibold text-[#d71920] hover:underline">Create an account</a>
+        </p>
+
+        <!-- Demo Quick-Fill Helper -->
+        <div class="mt-6 pt-5 border-t border-slate-200">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Demo Accounts</p>
+            <div class="mt-2.5 grid grid-cols-2 gap-2.5">
+                <button type="button" id="fill-admin-btn"
+                    class="px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-left">
+                    <span class="block font-semibold text-slate-900">Admin</span>
+                    <span class="text-slate-500">admin / Admin@123</span>
+                </button>
+                <button type="button" id="fill-sales-btn"
+                    class="px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-left">
+                    <span class="block font-semibold text-slate-900">Salesperson</span>
+                    <span class="text-slate-500">sales1 / Sales@123</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/pages/login.js"></script>
+</body>
+</html>

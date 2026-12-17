@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration History | Hero Cycles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen bg-slate-50">
+<div id="hc-sidebar"></div>
+
+<div class="lg:pl-64 flex flex-col min-h-screen">
+    <div id="hc-topbar"></div>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex-1 max-w-md">
+                <input id="config-search-input" type="search"
+                    placeholder="Search by configuration name or code (e.g. HC-CFG)..."
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="config-count-badge" class="text-xs font-semibold text-slate-500">0 configurations</span>
+                <a id="new-config-cta" href="configure-bicycle.html"
+                    class="hidden px-4 py-2.5 rounded-lg bg-[#d71920] hover:bg-[#b31218] text-white text-sm font-semibold transition-colors whitespace-nowrap">
+                    + New Configuration
+                </a>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold">
+                        <tr>
+                            <th class="px-6 py-3.5">Config Code</th>
+                            <th class="px-6 py-3.5">Bicycle Configuration</th>
+                            <th class="px-6 py-3.5">Created By</th>
+                            <th class="px-6 py-3.5">Components</th>
+                            <th class="px-6 py-3.5 text-right">Locked Total</th>
+                            <th class="px-6 py-3.5">Saved Date</th>
+                            <th class="px-6 py-3.5 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="configurations-table-body" class="divide-y divide-slate-200 text-sm">
+                        <tr><td colspan="7" class="px-6 py-10 text-center text-slate-400">Loading saved configurations...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages/configurations.js"></script>
+</body>
+</html>

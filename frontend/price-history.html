@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price History | Hero Cycles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen bg-slate-50">
+<div id="hc-sidebar"></div>
+
+<div class="lg:pl-64 flex flex-col min-h-screen">
+    <div id="hc-topbar"></div>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+        <!-- Component Selector + Current Price Card -->
+        <section class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex-1 max-w-md">
+                <label for="history-component-select" class="block text-sm font-semibold text-slate-700">Select Component</label>
+                <select id="history-component-select"
+                    class="mt-1.5 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+                    <option value="">Loading components...</option>
+                </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4">
+                <div class="px-4 py-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Current Effective Price</div>
+                    <div id="history-current-price" class="text-xl font-bold text-slate-900 tabular-nums">—</div>
+                </div>
+                <button id="open-inline-price-modal" type="button"
+                    class="px-4 py-2.5 rounded-lg bg-[#d71920] hover:bg-[#b31218] text-white text-sm font-semibold transition-colors">
+                    Update Price
+                </button>
+            </div>
+        </section>
+
+        <!-- Audit Log Table -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">Effective Price Timeline</h2>
+                    <p class="text-xs text-slate-500">Immutable record of all price revisions with effective start and end timestamps</p>
+                </div>
+                <a href="components.html" class="text-sm font-medium text-slate-600 hover:text-slate-900">&larr; Component Catalog</a>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold">
+                        <tr>
+                            <th class="px-6 py-3.5">Status</th>
+                            <th class="px-6 py-3.5 text-right">Price</th>
+                            <th class="px-6 py-3.5">Effective From</th>
+                            <th class="px-6 py-3.5">Effective To</th>
+                            <th class="px-6 py-3.5">Updated By</th>
+                            <th class="px-6 py-3.5">Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody id="price-history-body" class="divide-y divide-slate-200 text-sm">
+                        <tr><td colspan="6" class="px-6 py-8 text-center text-slate-400">Select a component to inspect its price history.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Inline Price Revision Dialog -->
+<dialog id="history-price-dialog" class="hc-dialog bg-white text-slate-900">
+    <form id="history-price-form" class="p-6" novalidate>
+        <h3 class="text-lg font-bold text-slate-900">Revise Component Price</h3>
+        <p id="history-modal-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
+        <div id="history-modal-error" class="hidden mt-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700"></div>
+
+        <div class="mt-4 space-y-3">
+            <div>
+                <label for="history-new-price" class="block text-sm font-medium text-slate-700">New Price (INR ₹)</label>
+                <input id="history-new-price" type="number" step="0.01" min="0.01" required
+                    class="mt-1 w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+            </div>
+            <div>
+                <label for="history-change-reason" class="block text-sm font-medium text-slate-700">Change Reason</label>
+                <input id="history-change-reason" type="text" maxlength="255" placeholder="e.g. Quarterly supplier revision"
+                    class="mt-1 w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+            </div>
+        </div>
+
+        <div class="mt-6 flex justify-end gap-3">
+            <button type="button" id="history-modal-cancel" class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">Cancel</button>
+            <button type="submit" id="history-modal-submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#d71920] hover:bg-[#b31218] text-white">Save Revision</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages/price-history.js"></script>
+</body>
+</html>

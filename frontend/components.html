@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Component Management | Hero Cycles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen bg-slate-50">
+<div id="hc-sidebar"></div>
+
+<div class="lg:pl-64 flex flex-col min-h-screen">
+    <div id="hc-topbar"></div>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <!-- Toolbar -->
+        <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
+                <input id="filter-search" type="search" placeholder="Search by name, code, or description..."
+                    class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+                <select id="filter-type" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+                    <option value="">All Categories</option>
+                    <option value="FRAME">Frame</option>
+                    <option value="GEAR_SET">Gear Set</option>
+                    <option value="TYRES">Tyres</option>
+                    <option value="BRAKES">Brakes</option>
+                    <option value="HANDLEBAR">Handlebar</option>
+                    <option value="SEAT">Seat</option>
+                    <option value="ACCESSORY">Other Accessories</option>
+                </select>
+                <select id="filter-status" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+                    <option value="">All Statuses</option>
+                    <option value="ACTIVE">Active Only</option>
+                    <option value="INACTIVE">Inactive Only</option>
+                </select>
+            </div>
+            <a href="component-form.html"
+                class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-[#d71920] hover:bg-[#b31218] text-white text-sm font-semibold transition-colors whitespace-nowrap">
+                + Add Component
+            </a>
+        </section>
+
+        <!-- Components Table -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold">
+                        <tr>
+                            <th class="px-5 py-3.5">Code</th>
+                            <th class="px-5 py-3.5">Component</th>
+                            <th class="px-5 py-3.5">Category</th>
+                            <th class="px-5 py-3.5">Compatibility</th>
+                            <th class="px-5 py-3.5 text-right">Current Price</th>
+                            <th class="px-5 py-3.5">Status</th>
+                            <th class="px-5 py-3.5">Updated</th>
+                            <th class="px-5 py-3.5 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="components-table-body" class="divide-y divide-slate-200 text-sm">
+                        <tr><td colspan="8" class="px-6 py-10 text-center text-slate-400">Loading component catalog...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Native Price Update Dialog -->
+<dialog id="price-update-dialog" class="hc-dialog bg-white text-slate-900">
+    <form id="price-update-form" class="p-6" novalidate>
+        <div class="flex items-start justify-between gap-4">
+            <div>
+                <h3 class="text-lg font-bold text-slate-900">Update Component Price</h3>
+                <p id="price-modal-component-name" class="text-xs text-slate-500 mt-0.5"></p>
+            </div>
+            <button type="button" id="price-modal-close" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+        </div>
+
+        <div class="mt-4 p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between text-sm">
+            <span class="text-slate-600">Current Active Price:</span>
+            <span id="price-modal-current" class="font-bold text-slate-900 tabular-nums"></span>
+        </div>
+
+        <div id="price-modal-error" class="hidden mt-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700"></div>
+
+        <div class="mt-4 space-y-3">
+            <div>
+                <label for="new-price-input" class="block text-sm font-medium text-slate-700">New Price (INR ₹)</label>
+                <input id="new-price-input" type="number" step="0.01" min="0.01" required
+                    class="mt-1 w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+            </div>
+            <div>
+                <label for="price-reason-input" class="block text-sm font-medium text-slate-700">Reason for Price Change</label>
+                <input id="price-reason-input" type="text" maxlength="255" placeholder="e.g. Supplier raw material adjustment"
+                    class="mt-1 w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+            </div>
+        </div>
+
+        <p class="mt-3 text-[11px] text-slate-500">
+            Previous price records are preserved with an effective end timestamp and never overwritten.
+        </p>
+
+        <div class="mt-6 flex justify-end gap-3">
+            <button type="button" id="price-modal-cancel"
+                class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">
+                Cancel
+            </button>
+            <button type="submit" id="price-modal-submit"
+                class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#d71920] hover:bg-[#b31218] text-white">
+                Save New Price
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages/components.js"></script>
+</body>
+</html>

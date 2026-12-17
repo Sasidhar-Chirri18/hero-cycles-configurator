@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Hero Cycles Pricing &amp; Configurator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen bg-slate-900 flex items-center justify-center p-4">
+<div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8">
+    <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#d71920] flex items-center justify-center font-extrabold text-white tracking-tight">
+            HC
+        </div>
+        <div>
+            <div class="text-sm font-bold tracking-wider text-slate-900">HERO CYCLES</div>
+            <div class="text-xs text-slate-500">Salesperson Registration</div>
+        </div>
+    </div>
+
+    <h1 class="mt-6 text-2xl font-bold text-slate-900">Create your account</h1>
+    <p class="mt-1 text-xs text-slate-500">Register as a Salesperson to configure bicycles and generate customer quotes. (Admin accounts are created by an existing Admin in User Management.)</p>
+
+    <div id="register-alert" class="hidden mt-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700"></div>
+
+    <form id="register-form" class="mt-5 space-y-4" novalidate>
+        <div>
+            <label for="reg-fullname" class="block text-sm font-medium text-slate-700">Full Name *</label>
+            <input id="reg-fullname" type="text" maxlength="100" required placeholder="e.g. Rohan Mehta"
+                class="mt-1 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+        </div>
+
+        <div>
+            <label for="reg-username" class="block text-sm font-medium text-slate-700">Username *</label>
+            <input id="reg-username" type="text" minlength="3" maxlength="50" required placeholder="e.g. rohan.sales"
+                class="mt-1 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+        </div>
+
+        <div>
+            <label for="reg-email" class="block text-sm font-medium text-slate-700">Work Email *</label>
+            <input id="reg-email" type="email" maxlength="120" required placeholder="e.g. rohan@herocycles.com"
+                class="mt-1 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+        </div>
+
+        <div>
+            <label for="reg-password" class="block text-sm font-medium text-slate-700">Password *</label>
+            <input id="reg-password" type="password" minlength="6" maxlength="100" required placeholder="Minimum 6 characters"
+                class="mt-1 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+        </div>
+
+        <button id="register-submit-btn" type="submit"
+            class="w-full py-2.5 px-4 rounded-lg bg-[#d71920] hover:bg-[#b31218] text-white font-semibold text-sm transition-colors shadow-sm">
+            Create Salesperson Account
+        </button>
+    </form>
+
+    <p class="mt-5 text-center text-xs text-slate-500">
+        Already have an account?
+        <a href="login.html" class="font-semibold text-[#d71920] hover:underline">Sign In</a>
+    </p>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/pages/register.js"></script>
+</body>
+</html>

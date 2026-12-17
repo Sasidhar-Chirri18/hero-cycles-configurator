@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Dashboard | Hero Cycles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen bg-slate-50">
+<div id="hc-sidebar"></div>
+
+<div class="lg:pl-64 flex flex-col min-h-screen">
+    <div id="hc-topbar"></div>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <!-- Hero Banner -->
+        <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-md">
+            <div>
+                <h2 id="sales-welcome" class="text-xl sm:text-2xl font-bold">Welcome back</h2>
+                <p class="mt-1 text-sm text-slate-300">
+                    Configure custom Hero Cycles builds with live, backend-verified component pricing.
+                </p>
+            </div>
+            <a href="configure-bicycle.html"
+                class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#d71920] hover:bg-[#b31218] text-white text-sm font-semibold transition-colors whitespace-nowrap shadow-sm">
+                + Configure New Bicycle
+            </a>
+        </section>
+
+        <!-- KPIs -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Available Components</p>
+                <p id="kpi-active-catalog" class="mt-2 text-3xl font-bold text-slate-900 tabular-nums">—</p>
+                <p class="mt-1 text-xs text-slate-500">Active catalog items ready to quote</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">My Saved Builds</p>
+                <p id="kpi-my-configs" class="mt-2 text-3xl font-bold text-slate-900 tabular-nums">—</p>
+                <p class="mt-1 text-xs text-slate-500">Configurations saved with snapshots</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Latest Quote Value</p>
+                <p id="kpi-latest-quote" class="mt-2 text-3xl font-bold text-emerald-700 tabular-nums">—</p>
+                <p class="mt-1 text-xs text-slate-500">Most recent configuration total</p>
+            </div>
+        </section>
+
+        <!-- My Recent Configurations -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">My Recent Configurations</h2>
+                    <p class="text-xs text-slate-500">Saved quotes retain original component prices permanently</p>
+                </div>
+                <a href="configurations.html" class="text-sm font-semibold text-[#d71920] hover:underline">View All</a>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold">
+                        <tr>
+                            <th class="px-6 py-3">Code</th>
+                            <th class="px-6 py-3">Bicycle Configuration</th>
+                            <th class="px-6 py-3">Components</th>
+                            <th class="px-6 py-3 text-right">Total Price</th>
+                            <th class="px-6 py-3">Date Saved</th>
+                            <th class="px-6 py-3 text-right">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-recent-body" class="divide-y divide-slate-200 text-sm">
+                        <tr><td colspan="6" class="px-6 py-6 text-center text-slate-400">Loading configurations...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages/sales-dashboard.js"></script>
+</body>
+</html>

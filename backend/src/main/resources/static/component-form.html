@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Component Form | Hero Cycles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen bg-slate-50">
+<div id="hc-sidebar"></div>
+
+<div class="lg:pl-64 flex flex-col min-h-screen">
+    <div id="hc-topbar"></div>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-3xl w-full mx-auto">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                <div>
+                    <h2 id="form-heading" class="text-lg font-bold text-slate-900">Add New Bicycle Component</h2>
+                    <p id="form-subheading" class="text-xs text-slate-500 mt-0.5">All new components start as Active with an initial price audit record.</p>
+                </div>
+                <a href="components.html" class="text-sm font-medium text-slate-600 hover:text-slate-900">&larr; Back to Catalog</a>
+            </div>
+
+            <div id="form-error-banner" class="hidden mt-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700"></div>
+
+            <form id="component-form" class="mt-6 space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="component-code" class="block text-sm font-medium text-slate-700">Component Code *</label>
+                        <input id="component-code" type="text" maxlength="32" required placeholder="e.g. FRM-STL-28"
+                            class="mt-1 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+                    </div>
+                    <div>
+                        <label for="component-type" class="block text-sm font-medium text-slate-700">Category *</label>
+                        <select id="component-type" required
+                            class="mt-1 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+                            <option value="FRAME">Frame</option>
+                            <option value="GEAR_SET">Gear Set</option>
+                            <option value="TYRES">Tyres</option>
+                            <option value="BRAKES">Brakes</option>
+                            <option value="HANDLEBAR">Handlebar</option>
+                            <option value="SEAT">Seat</option>
+                            <option value="ACCESSORY">Other Accessories</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="component-name" class="block text-sm font-medium text-slate-700">Component Name *</label>
+                        <input id="component-name" type="text" maxlength="120" required placeholder="e.g. Steel Frame"
+                            class="mt-1 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+                    </div>
+                    <div>
+                        <label for="compatibility-spec" class="block text-sm font-medium text-slate-700">Compatibility Spec</label>
+                        <select id="compatibility-spec"
+                            class="mt-1 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+                            <option value="UNIVERSAL">UNIVERSAL (Fits all builds)</option>
+                            <option value="DISC_OR_RIM">DISC_OR_RIM (Frame: supports Disc or Rim brakes)</option>
+                            <option value="DISC_ONLY">DISC_ONLY (Frame: requires Disc brakes)</option>
+                            <option value="RIM_ONLY">RIM_ONLY (Frame: requires Rim brakes)</option>
+                            <option value="DISC">DISC (Brake: Disc mount)</option>
+                            <option value="RIM">RIM (Brake: Rim mount)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="initial-price-section" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="component-price" class="block text-sm font-medium text-slate-700">Initial Price (INR ₹) *</label>
+                        <input id="component-price" type="number" step="0.01" min="0.01" required placeholder="e.g. 2200.00"
+                            class="mt-1 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+                    </div>
+                    <div>
+                        <label for="change-reason" class="block text-sm font-medium text-slate-700">Initial Pricing Note</label>
+                        <input id="change-reason" type="text" maxlength="255" placeholder="e.g. Initial catalog launch price"
+                            class="mt-1 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+                    </div>
+                </div>
+
+                <div id="edit-price-notice" class="hidden p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm">
+                    <div>
+                        <span class="text-slate-600">Current Catalog Price: </span>
+                        <span id="readonly-current-price" class="font-bold text-slate-900 tabular-nums"></span>
+                        <p class="text-xs text-slate-500 mt-0.5">To preserve historical pricing records, update prices from Component Management or Price History.</p>
+                    </div>
+                    <a id="edit-to-history-link" href="price-history.html" class="text-xs font-semibold text-[#d71920] hover:underline whitespace-nowrap">
+                        View / Update Price &rarr;
+                    </a>
+                </div>
+
+                <div>
+                    <label for="component-description" class="block text-sm font-medium text-slate-700">Description</label>
+                    <textarea id="component-description" rows="3" maxlength="2000"
+                        placeholder="Technical specifications, material grade, or usage notes..."
+                        class="mt-1 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]"></textarea>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200 flex justify-end gap-3">
+                    <a href="components.html"
+                        class="px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                        Cancel
+                    </a>
+                    <button id="save-component-btn" type="submit"
+                        class="px-5 py-2.5 rounded-lg bg-[#d71920] hover:bg-[#b31218] text-white text-sm font-semibold transition-colors">
+                        Save Component
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages/component-form.js"></script>
+</body>
+</html>

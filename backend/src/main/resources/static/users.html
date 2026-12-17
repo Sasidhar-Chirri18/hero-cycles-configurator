@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | Hero Cycles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen bg-slate-50">
+<div id="hc-sidebar"></div>
+
+<div class="lg:pl-64 flex flex-col min-h-screen">
+    <div id="hc-topbar"></div>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+        <section class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <h2 class="text-base font-bold text-slate-900">System Users</h2>
+                <p class="text-xs text-slate-500">Create Admin or Salesperson accounts and manage access status</p>
+            </div>
+            <button id="open-create-user-btn" type="button"
+                class="px-4 py-2.5 rounded-lg bg-[#d71920] hover:bg-[#b31218] text-white text-sm font-semibold transition-colors whitespace-nowrap">
+                + Add New User
+            </button>
+        </section>
+
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold">
+                        <tr>
+                            <th class="px-6 py-3.5">Username</th>
+                            <th class="px-6 py-3.5">Full Name</th>
+                            <th class="px-6 py-3.5">Email</th>
+                            <th class="px-6 py-3.5">Role</th>
+                            <th class="px-6 py-3.5">Status</th>
+                            <th class="px-6 py-3.5">Created</th>
+                            <th class="px-6 py-3.5 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body" class="divide-y divide-slate-200 text-sm">
+                        <tr><td colspan="7" class="px-6 py-8 text-center text-slate-400">Loading users...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Create User Dialog -->
+<dialog id="create-user-dialog" class="hc-dialog bg-white text-slate-900">
+    <form id="create-user-form" class="p-6" novalidate>
+        <div class="flex items-start justify-between gap-4">
+            <div>
+                <h3 class="text-lg font-bold text-slate-900">Add New User</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Create an Admin or Salesperson account</p>
+            </div>
+            <button type="button" id="user-modal-close" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+        </div>
+
+        <div id="user-modal-error" class="hidden mt-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700"></div>
+
+        <div class="mt-4 space-y-3">
+            <div>
+                <label for="new-user-fullname" class="block text-sm font-medium text-slate-700">Full Name *</label>
+                <input id="new-user-fullname" type="text" maxlength="100" required placeholder="e.g. Vikram Singh"
+                    class="mt-1 w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="new-user-username" class="block text-sm font-medium text-slate-700">Username *</label>
+                    <input id="new-user-username" type="text" minlength="3" maxlength="50" required placeholder="e.g. admin1"
+                        class="mt-1 w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+                </div>
+                <div>
+                    <label for="new-user-role" class="block text-sm font-medium text-slate-700">Role *</label>
+                    <select id="new-user-role" required
+                        class="mt-1 w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+                        <option value="SALESPERSON">SALESPERSON</option>
+                        <option value="ADMIN">ADMIN</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label for="new-user-email" class="block text-sm font-medium text-slate-700">Email *</label>
+                <input id="new-user-email" type="email" maxlength="120" required placeholder="e.g. admin1@herocycles.com"
+                    class="mt-1 w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+            </div>
+            <div>
+                <label for="new-user-password" class="block text-sm font-medium text-slate-700">Password *</label>
+                <input id="new-user-password" type="password" minlength="6" maxlength="100" required placeholder="Minimum 6 characters"
+                    class="mt-1 w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#d71920]">
+            </div>
+        </div>
+
+        <div class="mt-6 flex justify-end gap-3">
+            <button type="button" id="user-modal-cancel"
+                class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">
+                Cancel
+            </button>
+            <button type="submit" id="user-modal-submit"
+                class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#d71920] hover:bg-[#b31218] text-white">
+                Create User
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages/users.js"></script>
+</body>
+</html>
