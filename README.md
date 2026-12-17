@@ -6,7 +6,7 @@ A full-stack enterprise web application for **Hero Cycles** to centralize bicycl
 
 ## Technology Stack
 
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript, Tailwind CSS
+- **Frontend:** HTML5, CSS3, JavaScript, Tailwind CSS
 - **Backend:** Java 17, Spring Boot 3.3.5 (Spring Web, Spring Data JPA, Hibernate, Spring Validation, Spring Security + JWT)
 - **Database:** MySQL 8.x (with H2 MySQL-mode for automated integration tests)
 - **Communication:** REST APIs (JSON)
